@@ -1,0 +1,59 @@
+========================================================================
+ASSET CREDITS & LICENSE MANIFEST — DEAD SECTOR: Zombie Shooter
+========================================================================
+All visual sprites, tilesets, props, boss art, sound effects, and music
+in this folder are 100% original assets created by our project team via
+generate_assets.py and released under the CC0 1.0 Universal Public
+Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/).
+
+Creators:
+  - Sprites, Tiles, Props & Boss Art : Jezar Purlas (Artist & Asset Manager)
+  - SFX & Industrial Synth BGM Audio : Fritz Tayongtong (UI & Audio Designer)
+
+------------------------------------------------------------------------
+COMPLETE ASSET REGISTER:
+------------------------------------------------------------------------
+  - assets/bgm_action.wav               | WAV Audio       | Fritz Tayongtong (Team Original) | CC0 1.0
+  - assets/bgm_boss.wav                 | WAV Audio       | Fritz Tayongtong (Team Original) | CC0 1.0
+  - assets/boss_hit.png                 | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/boss_phase1.png              | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/boss_phase2.png              | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/boss_phase3.png              | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/extraction_pad.png           | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/hazard_vent.png              | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/pickup_ammo.png              | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/pickup_medkit.png            | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/pickup_objective.png         | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/player_sheet.png             | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/prop_barrel.png              | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/prop_barricade.png           | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/prop_crate.png               | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/sfx_explosion.wav            | WAV Audio       | Fritz Tayongtong (Team Original) | CC0 1.0
+  - assets/sfx_locked.wav               | WAV Audio       | Fritz Tayongtong (Team Original) | CC0 1.0
+  - assets/sfx_pickup.wav               | WAV Audio       | Fritz Tayongtong (Team Original) | CC0 1.0
+  - assets/sfx_pistol.wav               | WAV Audio       | Fritz Tayongtong (Team Original) | CC0 1.0
+  - assets/sfx_plasma.wav               | WAV Audio       | Fritz Tayongtong (Team Original) | CC0 1.0
+  - assets/sfx_player_hurt.wav          | WAV Audio       | Fritz Tayongtong (Team Original) | CC0 1.0
+  - assets/sfx_reload.wav               | WAV Audio       | Fritz Tayongtong (Team Original) | CC0 1.0
+  - assets/sfx_rifle.wav                | WAV Audio       | Fritz Tayongtong (Team Original) | CC0 1.0
+  - assets/sfx_shotgun.wav              | WAV Audio       | Fritz Tayongtong (Team Original) | CC0 1.0
+  - assets/sfx_victory.wav              | WAV Audio       | Fritz Tayongtong (Team Original) | CC0 1.0
+  - assets/sfx_zombie_hit.wav           | WAV Audio       | Fritz Tayongtong (Team Original) | CC0 1.0
+  - assets/tile_alley_0.png             | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/tile_alley_1.png             | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/tile_boss_0.png              | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/tile_boss_1.png              | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/tile_checkpoint_0.png        | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/tile_checkpoint_1.png        | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/tile_courtyard_0.png         | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/tile_courtyard_1.png         | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/tile_lab_0.png               | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/tile_lab_1.png               | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/tile_subway_0.png            | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/tile_subway_1.png            | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/zombie_boomer.png            | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/zombie_juggernaut.png        | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/zombie_shambler.png          | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/zombie_spitter.png           | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+  - assets/zombie_sprinter.png          | PNG Sprite/Tile | Jezar Purlas (Team Original) | CC0 1.0
+========================================================================

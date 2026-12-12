@@ -1,0 +1,502 @@
+<html lang="en-us"><script src="https://pygame-web.github.io/cdn/0.9.3/pythons.js" type=module id="site" data-python="python3.12" data-LINES=42 data-COLUMNS=132 data-os="snd,gui" async defer>#<!--
+
+import sys
+import asyncio
+import platform
+from pathlib import Path
+
+# do not rename
+async def custom_site():
+    import embed
+    platform.document.body.style.background = "#000000"
+
+    platform.window.transfer.hidden = True
+    platform.window.canvas.style.visibility = "visible"
+
+    try:
+        platform.window.set_load_progress(68)
+    except Exception:
+        pass
+
+    bundle = "zombiegame"
+
+    appdir = Path(f"/data/data/{bundle}")
+    appdir.mkdir(parents=True, exist_ok=True)
+
+    # Unpack filesystem from archive into work dir (supports Netlify, itch.io, local)
+    if platform.window.location.host.find('.itch.zone') > 0:
+        import zipfile
+        async with platform.fopen("zombiegame.apk", "rb") as archive:
+            with zipfile.ZipFile(archive) as zip_ref:
+                zip_ref.extractall(appdir.as_posix())
+    else:
+        try:
+            import tarfile
+            async with platform.fopen("zombiegame.tar.gz", "rb") as archive:
+                tar = tarfile.open(fileobj=archive, mode="r:*")
+                tar.extractall(path=appdir.as_posix(), filter='tar')
+                tar.close()
+        except Exception:
+            import zipfile
+            async with platform.fopen("zombiegame.apk", "rb") as archive:
+                with zipfile.ZipFile(archive) as zip_ref:
+                    zip_ref.extractall(appdir.as_posix())
+
+    try:
+        platform.window.set_load_progress(78)
+    except Exception:
+        pass
+
+    # preloader will change to work dir and prepend it to sys.path
+    platform.run_main(PyConfig, loaderhome=appdir / "assets", loadermain=None)
+
+    # wait preloading complete
+    while embed.counter() < 0:
+        await asyncio.sleep(.05)
+
+    try:
+        platform.window.set_load_progress(88)
+    except Exception:
+        pass
+
+    main = appdir / "assets" / "main.py"
+
+    # start async top level machinery
+    await TopLevel_async_handler.start_toplevel(platform.shell, console=window.python.config.debug)
+
+    __import__(__name__).__file__ = main
+
+    def ui_callback(pkg):
+        pass
+
+    try:
+        platform.window.set_load_progress(94)
+    except Exception:
+        pass
+
+    await shell.source(main, callback=ui_callback)
+
+    platform.window.config.gui_divider = 1
+    platform.window.window_resize()
+
+    shell.interactive()
+
+asyncio.run(custom_site())
+
+# BEGIN BLOCK
+# =============================================================================
+# --></script><head><!--
+//=============================================================================
+--><script type="application/javascript">
+// END BLOCK
+
+config = {
+    xtermjs : 0,
+    _sdl2 : "canvas",
+    user_canvas : 0,
+    user_canvas_managed : 0,
+    gui_divider : 1,
+    ume_block : 0,
+    can_close : 0,
+    archive : "zombiegame",
+    gui_debug : 2,
+    cdn : "https://pygame-web.github.io/cdn/0.9.3/",
+    autorun : 0,
+    PYBUILD : "3.12",
+    fb_ar   : 1.7777777778,
+    fb_width : "1280",
+    fb_height : "720"
+}
+
+function show_infobox() {
+    // Intentionally empty: no status/initializing text
+}
+
+window.game_started = false;
+
+(function() {
+    let currentPct = 4;
+    let targetPct = 14;
+    let isReady = false;
+    let dismissed = false;
+
+    function renderBar() {
+        const fill = document.getElementById("load-bar-fill");
+        if (fill) {
+            fill.style.width = Math.min(100, Math.max(0, currentPct)).toFixed(1) + "%";
+        }
+    }
+
+    window.set_load_progress = function(pct) {
+        if (typeof pct === "number" && pct > targetPct) {
+            targetPct = Math.min(98, pct);
+        }
+    };
+
+    const progressTimer = setInterval(function() {
+        if (dismissed) {
+            clearInterval(progressTimer);
+            return;
+        }
+        // Pull download progress from hidden pygbag progress bar when available
+        if (!isReady) {
+            const p = document.getElementById("progress");
+            if (p && p.value && p.max) {
+                const ratio = Math.min(1, Math.max(0, p.value / p.max));
+                const mapped = 12 + ratio * 52;
+                if (mapped > targetPct) targetPct = mapped;
+            }
+            // Gentle smooth creep up to 96% so the bar always feels responsive
+            if (targetPct < 95) {
+                targetPct += (95 - targetPct) * 0.012;
+            }
+        }
+        if (currentPct < targetPct) {
+            currentPct += Math.max(0.4, (targetPct - currentPct) * 0.22);
+            if (currentPct > targetPct) currentPct = targetPct;
+            renderBar();
+        }
+    }, 60);
+
+    window.on_game_ready = function() {
+        if (isReady) return;
+        isReady = true;
+        targetPct = 100;
+        currentPct = 100;
+        renderBar();
+
+        if (typeof window_resize === "function") {
+            window_resize();
+        }
+
+        setTimeout(function() {
+            const barWrap = document.getElementById("load-bar-wrap");
+            const prompt = document.getElementById("continue-prompt");
+            const splash = document.getElementById("splash");
+            if (barWrap) barWrap.classList.add("bar-done");
+            if (prompt) prompt.classList.add("visible");
+            if (splash) splash.classList.add("ready");
+        }, 280);
+    };
+
+    function resumeAudio() {
+        try {
+            if (window.Module && Module.SDL2 && Module.SDL2.audioContext && Module.SDL2.audioContext.state === "suspended") {
+                Module.SDL2.audioContext.resume();
+            }
+        } catch (e) {}
+    }
+
+    function continueToGame(ev) {
+        if (!isReady || dismissed) return;
+        if (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+        }
+        dismissed = true;
+        clearInterval(progressTimer);
+        resumeAudio();
+        window.game_started = true;
+
+        const splash = document.getElementById("splash");
+        if (splash) {
+            if (typeof window_resize === "function") {
+                window_resize();
+            }
+            splash.classList.add("fade-out");
+            setTimeout(function() {
+                splash.style.display = "none";
+                const c = document.getElementById("canvas");
+                if (c) c.focus();
+            }, 360);
+        }
+    }
+
+    window.addEventListener("keydown", function(ev) {
+        if (!dismissed) {
+            if (isReady && (ev.code === "Space" || ev.key === " ")) {
+                continueToGame(ev);
+            } else if (ev.code === "Space" || ev.key === " ") {
+                ev.preventDefault();
+                ev.stopPropagation();
+            }
+        } else {
+            resumeAudio();
+        }
+    }, true);
+
+    window.addEventListener("pointerdown", function(ev) {
+        if (!dismissed) {
+            if (isReady) {
+                continueToGame(ev);
+            } else {
+                ev.preventDefault();
+                ev.stopPropagation();
+            }
+        } else {
+            resumeAudio();
+            const c = document.getElementById("canvas");
+            if (c) c.focus();
+        }
+    }, true);
+
+    document.addEventListener("DOMContentLoaded", renderBar);
+})();
+
+</script>
+
+    <title>DEAD SECTOR: Zombie Shooter</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+
+    <link rel="icon" type="image/png" href="favicon.png" sizes="64x64">
+    <link rel="preload" as="image" href="loading.jpg">
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000000;
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+        }
+
+        #splash {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999999;
+            opacity: 1;
+            transition: opacity 0.35s ease;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        #splash.ready {
+            cursor: pointer;
+        }
+
+        #splash.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #splash img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        #splash-footer {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 36px 24px 34px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            pointer-events: none;
+            z-index: 1000000;
+        }
+
+        #load-bar-wrap {
+            width: min(460px, 78vw);
+            height: 12px;
+            border-radius: 999px;
+            background: rgba(20, 14, 10, 0.85);
+            border: 1.5px solid rgba(255, 190, 85, 0.55);
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.85), inset 0 1px 4px rgba(0, 0, 0, 0.9);
+            overflow: hidden;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        #load-bar-wrap.bar-done {
+            opacity: 0;
+            display: none;
+        }
+
+        #load-bar-fill {
+            width: 4%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #c93412 0%, #f5861e 55%, #ffd85c 100%);
+            box-shadow: 0 0 14px rgba(255, 168, 45, 0.85);
+            transition: width 0.14s ease-out;
+        }
+
+        #continue-prompt {
+            display: none;
+            font-size: clamp(14px, 2vw, 22px);
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #fff6dc;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 16px rgba(255, 145, 36, 0.75);
+            padding: 8px 22px;
+            border-radius: 999px;
+            background: rgba(15, 10, 8, 0.55);
+            border: 1px solid rgba(255, 196, 92, 0.45);
+            animation: pulsePrompt 1.5s ease-in-out infinite;
+        }
+
+        #continue-prompt.visible {
+            display: inline-block;
+        }
+
+        @keyframes pulsePrompt {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.52;
+                transform: scale(0.985);
+            }
+        }
+
+        /* Keep all pygbag status/text/debug widgets hidden so no initializing text ever appears */
+        #transfer, #status, #progress, #infobox, #pyconsole, #terminal, #system, #crt, #box, #info, #dlg {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+        }
+
+        /* The canvas must not have any border or padding, or mouse coords will be wrong */
+        canvas.emscripten {
+            border: 0px none;
+            background-color: #000000;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            padding: 0;
+            margin: 0 auto;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            outline: none;
+        }
+    </style>
+
+    <script src="https://pygame-web.github.io/cdn/0.9.3/browserfs.min.js"></script>
+
+</head>
+
+<body>
+
+    <div id="splash">
+        <img src="loading.jpg" alt="" decoding="sync" fetchpriority="high">
+        <div id="splash-footer">
+            <div id="load-bar-wrap">
+                <div id="load-bar-fill"></div>
+            </div>
+            <div id="continue-prompt">PRESS SPACE OR TAP TO CONTINUE</div>
+        </div>
+    </div>
+
+    <div id="transfer" hidden>
+        <div class="emscripten" id="status"></div>
+        <div class="emscripten">
+            <progress value="0" max="100" id="progress"></progress>
+        </div>
+    </div>
+
+    <canvas class="emscripten" id="canvas"
+        width="1px"
+        height="1px"
+        oncontextmenu="event.preventDefault()" tabindex=1>
+    </canvas>
+
+    <canvas class="emscripten" id="canvas3d"
+        width="1280px"
+        height="720px"
+        oncontextmenu="event.preventDefault()" tabindex=1 hidden>
+    </canvas>
+
+    <div id="infobox" hidden></div>
+
+    <div id="html"></div>
+
+    <div id="crt" hidden>
+        <div id="system" hidden>
+            <div class="button-container">
+                <button id="aiostop" disabled></button>
+                <button id="aiopaused_true" disabled></button>
+                <button id="aiopaused_false" disabled></button>
+                <button id="pygame_mixer_music_pause" disabled></button>
+            </div>
+            <div class="button-container">
+                <div id="load_min"></div>
+                <div id="load_avg"></div>
+                <div id="load_max"></div>
+                <button id="load_rst" disabled></button>
+            </div>
+            <div id="level"></div>
+            <div id="stateBattery"></div>
+        </div>
+
+        <div id="box" hidden>
+            <div id="info"></div>
+            <iframe id="iframe" name="iframe" hidden src="https://pygame-web.github.io/cdn/0.9.3/empty.html"></iframe>
+        </div>
+    </div>
+
+    <div id="dlg" hidden>
+        <input type="file" id="dlg_multifile" multiple accept="image/*">
+        <label for="dlg_multifile"></label>
+    </div>
+
+    <div id="pyconsole" hidden>
+        <div id="terminal" tabIndex=1 align="left"></div>
+    </div>
+
+    <script type="application/javascript">
+
+    globalThis.__canvas_resized = (self, ecw, ech) => {};
+
+    async function custom_onload(debug_hidden) {
+        pyconsole.hidden = true;
+        system.hidden = true;
+        transfer.hidden = true;
+        info.hidden = true;
+        box.hidden = true;
+    }
+
+    function custom_prerun() {}
+
+    function custom_postrun() {}
+
+    function debug() {
+        python.config.debug = true;
+        window_resize();
+    }
+
+    function info_inline(data) {}
+
+    function info_online(url) {}
+
+    function frame_online(url) {}
+
+    </script>
+
+</body>
+</html>
